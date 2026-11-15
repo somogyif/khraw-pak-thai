@@ -331,14 +331,23 @@ if os.path.exists(en_path):
     # A data-en az elem TELJES törzsét lecseréli, tehát minden benne lévő elem
     # elveszik, hacsak a fordítás vissza nem hozza. Szövegnél ez rendben van,
     # egy <input>-nál viszont némán megszűnik a mező.
-    _functional = ("input", "select", "textarea", "button", "iframe", "img", "form")
+    # Az <a> is a listán van: az adatvédelmi tájékoztató linkje egyszer már némán
+    # eltűnt, és az jogi tájékoztatási kötelezettség. Naiv szövegkereséssel nem
+    # megy — az "a" betű minden angol mondatban szerepel —, ezért a fordításban
+    # magát a NYITÓTAGET keressük, escape-elve vagy nyersen.
+    _functional = ("input", "select", "textarea", "button", "iframe", "img", "form", "a")
     swallowed = []
     for m in re.finditer(r'<(?P<tag>[a-zA-Z0-9]+)[^>]*?\sdata-en="(?P<en>[^"]*)"[^>]*>'
                          r'(?P<body>.*?)</(?P=tag)>', html, re.S):
+        _en_val = m.group("en")
         for f_ in _functional:
-            if re.search(r"<" + f_ + r"[\s>/]", m.group("body")) and f_ not in m.group("en"):
-                swallowed.append(f"<{m.group('tag')}> elnyeli: <{f_}>")
-                break
+            if not re.search(r"<" + f_ + r"[\s>/]", m.group("body")):
+                continue
+            # a fordítás hozza-e vissza ugyanazt a tagot?
+            if re.search(r"(?:&lt;|<)" + f_ + r"(?:[\s>/]|&gt;|&[^;]*;)", _en_val):
+                continue
+            swallowed.append(f"<{m.group('tag')}> elnyeli: <{f_}>")
+            break
     check("a data-en nem nyel el funkcionális elemet", not swallowed, "; ".join(swallowed[:3]))
 
 
