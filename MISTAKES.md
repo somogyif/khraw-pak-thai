@@ -57,6 +57,22 @@ Az ingadozó ellenőrzés rosszabb a hiányzónál: a pirosat tanulja meg az emb
 figyelmen kívül hagyni. Szétvált két kérdésre: a hálózati hibákat **URL szerint**
 ítéljük meg (saját erőforrás nem bukhat el), a JS-hibákat a konzolszöveg alapján.
 
+**És egy negyedik, ugyanaznap, a saját javításomra.** A délelőtti körben írt négy
+ellenőrzés közül **kettő túl szűk volt, és zöldet mutatott jelen lévő hibára**:
+
+- A magyar tizedesvessző mintája vessző + *egy* számjegyet keresett. A `(0,33 l /
+  0,75 l)` vessző + *kettőt* tartalmaz, így átcsúszott: az angol oldalon maradt
+  magyar írásmód, az ellenőrzés mégis zöld volt.
+- A nem törő szóköz ellenőrzése csak a `mi-price` elemeket nézte. Az árak másik
+  fele a `v-price`, `dish-price` és `daily-price` elemekben, sőt a `data-en`
+  attribútumok *értékében* áll — **27 ár maradt telefonon tördelhető**, zöld pipa
+  mellett.
+
+Mindkettőt egy másik átnézés találta meg, órákkal azután, hogy „javítva, zöld"
+jelentettem. **A szűk ellenőrzés rosszabb a hiányzónál:** a hiányzóról tudjuk, hogy
+nincs, a szűk viszont azt állítja, hogy megnézte. Ha ellenőrzést írunk egy hibára,
+a mintát a hiba *osztályára* kell szabni, nem arra az egy példányra, amit láttunk.
+
 **Hogyan került elő.** Friss szemű modellel futtatott átnézés. A jelentés 48
 törött nagyítást állított — ez igaz volt. Ugyanaz a jelentés állította azt is,
 hogy a láblécből hiányzik a Contact rovat: az nem volt igaz. **Az ellenőrzés nem

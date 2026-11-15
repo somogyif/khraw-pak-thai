@@ -258,7 +258,7 @@ def check_page(page, base, path, lang, privacy_href):
     # 390 px-en a "4 490" két sorra esett: a vendég "4"-et és "490"-et látott.
     tordel = page.evaluate("""(()=>{
         const baj=[];
-        for(const el of document.querySelectorAll('.mi-price')){
+        for(const el of document.querySelectorAll('.mi-price,.v-price,.dish-price,.daily-price')){
           const tn=[...el.childNodes].find(n=>n.nodeType===3); if(!tn) continue;
           const r=document.createRange(); let sorok=[], buf='', prev=null;
           for(let i=0;i<tn.length;i++){

@@ -170,8 +170,12 @@ def generate():
     # 3d) a kiszerelések tizedesjele angolul pont. A "(0,33 / 0,5 l)" <em>-ben áll,
     #     data-en nélkül, ezért magyar vesszővel került az angol oldalra — miközben
     #     a boroknál pont szerepelt. Mintázatra cseréljük, hogy új sor is kövesse.
-    page = re.sub(r'\((\d[\d,.]*(?:\s*/\s*\d[\d,.]*)*)(\s*l\))',
-                  lambda m: '(' + m.group(1).replace(',', '.') + m.group(2), page)
+    #     Bármilyen zárójeles kiszerelésre, ahol 'l' a mértékegység. Az első
+    #     változat csak a "(0,33 / 0,5 l)" alakot fogta, a "(0,33 l / 0,75 l)"-t
+    #     nem, mert abban az 'l' a számok KÖZÖTT is ott van — és a hozzá írt
+    #     ellenőrzés is túl szűk volt, úgyhogy zöldet mutatott a hibára.
+    page = re.sub(r'\([^()]*\bl\)',
+                  lambda m: re.sub(r'(\d),(\d)', r'\1.\2', m.group(0)), page)
 
     # 4) relatív hivatkozások gyökérrelatívvá (az /en/ alkönyvtár miatt).
     #    MINDEN attribútumra, nem csak src/href-re. 2026-11-15-ig csak az a kettő

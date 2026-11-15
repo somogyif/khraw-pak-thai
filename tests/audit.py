@@ -257,7 +257,10 @@ check("az angol oldal az angol Wolt-felületre linkel",
 # Magyar tizedesvessző az angol oldalon: a hero "4,2"-je data-en nélkül maradt,
 # az italok kiszerelése "(0,33 / 0,5 l)" szintén. Vessző + EGY jegy a minta;
 # az angol ezres tagolás ("3,290") három jegyet követ, azt nem érinti.
-_vesszo = [m.group(0) for m in re.finditer(r'\d,\d(?!\d)', re.sub(r'<[^>]+>', ' ', _en))]
+# Vessző + EGY VAGY KÉT jegy, ha nem követi további számjegy. Az angol ezres
+# tagolás ("3,290") mindig pontosan három jegyet követ, azt nem érinti. Az első
+# változat csak egy jegyet nézett, ezért a "(0,33 l / 0,75 l)" átcsúszott rajta.
+_vesszo = [m.group(0) for m in re.finditer(r'\d,\d{1,2}(?!\d)', re.sub(r'<[^>]+>', ' ', _en))]
 check("az angol oldalon nincs magyar tizedesvessző",
       not _vesszo, f"{len(_vesszo)} db: {sorted(set(_vesszo))}")
 
@@ -268,10 +271,24 @@ check("a magyar oldalon a kiszerelés tizedesjele vessző",
 
 # Az ezres tagolásban nem törő szóköz kell: sima szóközzel a "4 490" telefonon
 # két sorra esett, és a vendég "4"-et meg "490"-et látott.
-_sima = [m.group(1) for m in re.finditer(r'<span class="mi-price">([^<]*)</span>', html)
-         if re.search(r'\d \d{3}', m.group(1))]
+# Minden árat hordozó osztály, nem csak a mi-price. Az első változat azt az
+# egyet nézte, és zöldet mutatott, miközben 27 ár a v-price / dish-price /
+# daily-price elemekben továbbra is sima szóközzel állt, tehát telefonon a szám
+# közepén tört. A szűk ellenőrzés rosszabb a hiányzónál: magabiztosságot ad.
+_ARELEMEK = ("mi-price", "v-price", "dish-price", "daily-price")
+_sima = []
+for _cls in _ARELEMEK:
+    for _m in re.finditer(r'class="' + _cls + r'"[^>]*>(.*?)</span>', html, re.S):
+        _t = re.sub(r"<[^>]+>", "", _m.group(1))
+        if re.search(r"\d \d{3}", _t):
+            _sima.append(f"{_cls}: {_t.strip()}")
+# Az árak egy része a data-en attribútum ÉRTÉKÉBEN is ott van (pl. "from 1 790"),
+# ami az angol oldalra kerül ki. Az elemtartalom vizsgálata azt nem látja.
+for _m in re.finditer(r'data-en="([^"]*)"', html):
+    if re.search(r"\d \d{3}", _m.group(1)):
+        _sima.append(f"data-en: {_m.group(1)[:50]}")
 check("az árak ezres tagolása nem törő szóköz",
-      not _sima, f"{len(_sima)} sor, pl. {_sima[0] if _sima else ''}")
+      not _sima, f"{len(_sima)} hely, pl. {_sima[0] if _sima else ''}")
 
 # Az Akismet az űrlap teljes tartalmát látja — adatfeldolgozóként nevesíteni kell.
 for _name, _path in (("magyar", os.path.join(SITE, "adatvedelem", "index.html")),
