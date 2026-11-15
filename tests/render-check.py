@@ -86,13 +86,27 @@ HU_CHARS = re.compile(r"[őűáéíóúöüÁÉÍÓÚÖÜŐŰ]")
 def check_page(page, base, path, lang, privacy_href):
     """Egy oldal renderelt állapotának ellenőrzése."""
     errors = []
+    halozat = []
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("requestfailed", lambda r: halozat.append(r.url))
     page.goto(base + path, wait_until="networkidle")
 
     section(f"{path}  — renderelt állapot")
 
-    check("nincs konzolhiba", not errors, "; ".join(errors[:2]))
+    # A hálózati hibákat URL szerint ítéljük meg, nem a konzolszöveg alapján.
+    # Egy elérhetetlen erőforrás ugyanis csak ennyit ír a konzolba: "Failed to load
+    # resource: net::ERR_…", URL nélkül — így a saját fájljaink hibája és a külső
+    # analitika elérhetetlensége ugyanúgy néz ki. A második nem az oldal hibája (azt
+    # a hostot nem mi üzemeltetjük, és nélküle is működik minden), de hálózat nélkül
+    # vagy sandboxban elbukott, és ingadozóvá tette a konzol-ellenőrzést. Két külön
+    # kérdés, tehát két külön ellenőrzés.
+    KULSO = ("simpleanalyticscdn.com",)
+    sajat = [u for u in halozat if not any(k in u for k in KULSO)]
+    check("minden saját erőforrás betölt", not sajat, "; ".join(sajat[:2]))
+
+    js_hibak = [e for e in errors if "Failed to load resource" not in e]
+    check("nincs konzolhiba", not js_hibak, "; ".join(js_hibak[:2]))
 
     # Ugrólink: a fejléc mögé eddig csak végigtabolással lehetett eljutni.
     # A legelső Tabbal kell mérni, még mielőtt bármi máshoz hozzányúlnánk.
@@ -178,6 +192,23 @@ def check_page(page, base, path, lang, privacy_href):
     check("a nagyítónak van neve", bool((opened.get("name") or "").strip()), repr(opened.get("name")))
     check("a nagyító a teljes méretű képet tölti",
           "/thumb/" not in (opened["src"] or ""), opened["src"])
+
+    # A kép VALÓBAN be is tölt. Eddig csak azt mértük, hogy a dialógus megnyílik és
+    # a fókusz jó helyre kerül — közben az /en/ oldalon mind a 48 nagyítás törött
+    # képet adott, mert a generátor a data-full útvonalát nem írta át, és a lightbox
+    # az /en/assets/... 404-et kérte. A HTML forrása helyes volt; csak a böngésző
+    # látja a különbséget. Lásd MISTAKES.md.
+    try:
+        page.wait_for_function(
+            "() => { const i = document.querySelector('#lightbox img');"
+            "        return i && i.complete; }", timeout=8000)
+    except Exception:
+        pass
+    betolt = page.evaluate("""(()=>{const i=document.querySelector('#lightbox img');
+        return {src:i.getAttribute('src'), w:i.naturalWidth};})()""")
+    check("a nagyított kép be is tölt, nem 404",
+          betolt["w"] > 0, f"naturalWidth={betolt['w']} · {betolt['src']}")
+
     page.keyboard.press("Escape")
     page.wait_for_timeout(250)
     check("Escape-re bezárul és a fókusz visszatér a bélyegképre",
@@ -218,6 +249,66 @@ def check_page(page, base, path, lang, privacy_href):
         page.wait_for_timeout(150)
         over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(f"nincs vízszintes túlcsordulás {w} px-en", over <= 0, f"{over} px túllóg")
+
+    # ── amit csak a telefon-szélességű render mutat meg ──
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.wait_for_timeout(200)
+
+    # Az árak nem törhetnek szám KÖZEPÉN. Az ezres tagolásban sima szóköz volt, és
+    # 390 px-en a "4 490" két sorra esett: a vendég "4"-et és "490"-et látott.
+    tordel = page.evaluate("""(()=>{
+        const baj=[];
+        for(const el of document.querySelectorAll('.mi-price')){
+          const tn=[...el.childNodes].find(n=>n.nodeType===3); if(!tn) continue;
+          const r=document.createRange(); let sorok=[], buf='', prev=null;
+          for(let i=0;i<tn.length;i++){
+            r.setStart(tn,i); r.setEnd(tn,i+1);
+            const t=r.getBoundingClientRect().top;
+            if(prev!==null && Math.abs(t-prev)>3){ sorok.push(buf); buf=''; }
+            buf+=tn.data[i]; prev=t;
+          }
+          sorok.push(buf);
+          for(let i=0;i+1<sorok.length;i++)
+            if(/\d$/.test(sorok[i]) && /^\d/.test(sorok[i+1]))
+              baj.push(sorok[i].trim()+' | '+sorok[i+1].trim());
+        }
+        return baj;})()""")
+    check("az árak nem törnek szám közepén telefonon",
+          not tordel, f"{len(tordel)} sor, pl. {tordel[0] if tordel else ''}")
+
+    # A nyitott mobilmenü gombjának olvashatónak kell lennie. A .mobile-nav a
+    # szabály felülírta a .btn-gold zöld szövegét: krém az aranyon, 1,73:1.
+    page.evaluate("document.querySelector('.nav-toggle').click()")
+    page.wait_for_timeout(200)
+    kontraszt = page.evaluate("""(()=>{
+        const L=c=>{const [r,g,b]=c.map(v=>{v/=255;
+          return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});
+          return 0.2126*r+0.7152*g+0.0722*b;};
+        const P=s=>(s.match(/\d+/g)||[]).slice(0,3).map(Number);
+        const baj=[];
+        for(const b of document.querySelectorAll('.btn')){
+          if(b.offsetParent===null) continue;
+          const cs=getComputedStyle(b);
+          const bg=cs.backgroundColor;
+          if(!bg || bg==='transparent' || /rgba\(.*,\s*0\)/.test(bg)) continue;
+          const a=L(P(cs.color)), c=L(P(bg));
+          const [hi,lo]=a>c?[a,c]:[c,a];
+          const k=(hi+0.05)/(lo+0.05);
+          if(k < 4.5) baj.push(b.className+' '+k.toFixed(2)+':1');
+        }
+        return baj;})()""")
+    check("minden látható gomb szövege eléri a 4,5:1 kontrasztot",
+          not kontraszt, "; ".join(kontraszt))
+
+    # A nyitva maradt mobilpanel asztali szélességen letakarta az oldal tetejét.
+    nyitva = page.evaluate("document.querySelector('.site-header').classList.contains('open')")
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.wait_for_timeout(250)
+    check("a mobilmenü bezárul, ha az ablak asztali szélességre nő",
+          nyitva and not page.evaluate(
+              "document.querySelector('.site-header').classList.contains('open')"),
+          f"nyitva volt 390 px-en: {nyitva}")
+
     page.set_viewport_size({"width": 1280, "height": 800})
 
 

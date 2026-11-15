@@ -9,6 +9,14 @@
       var open = header.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // Ha az ablak a 960 px-es töréspont fölé nő (tablet elfordítása), a mobilpanel
+    // nyitva maradt, és az asztali menü alatt letakarta az oldal tetejét.
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 960 && header.classList.contains('open')){
+        header.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
     header.querySelectorAll('.mobile-nav a').forEach(function(a){
       a.addEventListener('click', function(){
         header.classList.remove('open');

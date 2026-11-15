@@ -9,6 +9,61 @@ ami **másodszor** fordult elő.
 
 ---
 
+## 2026-11-15 — A nagyító 71 napig törött képet adott az angol oldalon
+
+**Mi történt.** Az `/en/` oldalon mind a 48 étlapfotó nagyítása törött képet
+mutatott: sötét háttér, törött kép ikon, felirat. A generátor a relatív
+útvonalakat gyökérrelatívvá írja át, mert az `/en/` alkönyvtárból a relatív
+útvonal máshová mutat — de csak a `src` és a `href` attribútumokra. A `data-full`
+(a bélyegkép teljes méretű párja) relatív maradt, így a lightbox az
+`/en/assets/img/menu/...` címet kérte, ami 404. A magyar oldalon hibátlan volt.
+
+A hiba a 2026-09-05-i változtatással került be, amikor a bélyegkép és a teljes
+méretű kép szétvált, és megszületett a `data-full`. **71 napig** élt kint.
+
+**Gyökérok — kettő, és a második a súlyosabb.**
+
+*Egy:* az átírás **felsorolás** volt (`src|href`), miközben a szabály általános:
+*minden* helyi útvonalat tartalmazó attribútumra érvényes. Egy új ilyen
+attribútum csendben kimaradt. A felsorolás nem tudja, hogy nem teljes.
+
+*Kettő:* a `render-check.py` **már nyitogatta a nagyítót** — csak épp azt mérte,
+hogy a dialógus megnyílik, a szerepe `dialog`, és a fókusz bekerül. Mindez igaz
+volt. Azt nem nézte meg senki, hogy **a kép be is tölt-e**. A mechanizmust
+teszteltük, nem az eredményt. Egy böngészős ellenőrzés önmagában nem véd meg
+semmitől; az számít, hogy mit állít.
+
+**Megelőzés.**
+- A generátor **bármelyik** attribútumot átírja, és utána **hangosan elbukik**,
+  ha helyi útvonal relatív maradt. A következő ilyen attribútum nem 404-et tesz
+  ki, hanem megállítja a generálást.
+- `audit.py`: az angol oldalon nem maradhat relatív képútvonal — ez a szöveges
+  rétegből is látszik, ha tudjuk, mit kell kérdezni.
+- `render-check.py`: a nagyított kép `naturalWidth`-je nullánál nagyobb, mindkét
+  nyelven. Ez az, ami a hibát tényleg elkapta volna.
+
+**Ugyanebben a körben, ugyanezzel a mintával.** A `.mobile-nav a` szabály a
+menüpontoknak adott krém színt — és elnyelte a benne álló arany hívógombot is,
+mert specifikusabb nála. A gomb krém szöveget kapott aranyon: **1,73:1**, a
+4,5:1-es küszöb töredéke, telefonon az egyetlen hívógombon. Megint az történt,
+hogy egy széles szelektor olyasmit kapott el, amire nem írták. A `render-check`
+mostantól minden látható gomb kontrasztját méri a saját hátterén.
+
+**És egy harmadik, a tesztre magára.** A „nincs konzolhiba" ellenőrzés a
+konzolszövegre épült, az viszont URL nélkül annyit mond: `Failed to load
+resource`. Így a saját fájljaink hibája és a külső analitika elérhetetlensége
+megkülönböztethetetlen volt — hálózat nélkül az ellenőrzés ok nélkül bukott.
+Az ingadozó ellenőrzés rosszabb a hiányzónál: a pirosat tanulja meg az ember
+figyelmen kívül hagyni. Szétvált két kérdésre: a hálózati hibákat **URL szerint**
+ítéljük meg (saját erőforrás nem bukhat el), a JS-hibákat a konzolszöveg alapján.
+
+**Hogyan került elő.** Friss szemű modellel futtatott átnézés. A jelentés 48
+törött nagyítást állított — ez igaz volt. Ugyanaz a jelentés állította azt is,
+hogy a láblécből hiányzik a Contact rovat: az nem volt igaz. **Az ellenőrzés nem
+opcionális lépés a találat után; az ellenőrzés maga a munka.**
+
+---
+
 ## 2026-09-05 — A fülsor ARIA-szerepet hirdetett, amit egyikünk sem teljesített
 
 **Mi történt.** Az étlap öt füle `role="tab"` attribútummal, a sor

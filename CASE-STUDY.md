@@ -81,8 +81,8 @@ page in a browser**.
 ### So I built the check that could see them
 
 ```
-tests/audit.py         85 checks · no dependencies · runs in a second · pre-commit gate
-tests/render-check.py  62 checks · real browser · every push, and weekly against production
+tests/audit.py         90 checks · no dependencies · runs in a second · pre-commit gate
+tests/render-check.py  72 checks · real browser · every push, and weekly against production
 ```
 
 The second layer drives Chromium and asserts on what the browser actually produces:
@@ -188,8 +188,8 @@ the output.** The model will produce something plausible every single time. Plau
 is the failure mode, not an error message.
 
 **Build the check that looks at it differently.** Not more of the same check. Our
-81 text checks could never have found the seven rendering bugs; 62 browser checks found
-them in one session.
+the 81 text checks we had could never have found the seven rendering bugs; the first 62
+browser checks found them in one session.
 
 **Verify the critics too.** Six of sixteen external findings were false, and disproving
 them is where the two worst real bugs turned up.
@@ -208,7 +208,7 @@ telling customers we were closed.
 
 ## Where it stands
 
-81 automated text checks and 62 browser checks, green, on every push. Weekly
+90 automated text checks and 72 browser checks, green, on every push. Weekly
 verification against production. A written rules file, a mistakes log, and a quarterly
 review that must convert every confirmed finding into a permanent check.
 

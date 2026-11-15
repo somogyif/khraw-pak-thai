@@ -104,7 +104,7 @@ h2{font-size:clamp(1.9rem,4vw,2.9rem)}
 .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;margin-left:auto}
 .nav-toggle span{width:26px;height:3px;background:var(--cream);border-radius:2px;transition:.25s}
 .mobile-nav{display:none;flex-direction:column;background:var(--green-2);padding:14px 22px 24px}
-.mobile-nav a{color:var(--cream);font-family:var(--font-head);font-weight:500;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-nav a:not(.btn){color:var(--cream);font-family:var(--font-head);font-weight:500;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .mobile-nav .btn{margin-top:16px}
 .site-header.open .mobile-nav{display:flex}
 .site-header.open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}

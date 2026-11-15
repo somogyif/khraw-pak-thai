@@ -164,9 +164,34 @@ def generate():
     #     a data-en csak a szöveget cseréli, a href-et nem.
     page = page.replace('href="/adatvedelem/', 'href="/en/privacy/')
 
-    # 4) relatív hivatkozások gyökérrelatívvá (az /en/ alkönyvtár miatt)
-    page = re.sub(r'(\s(?:src|href))="(assets/|favicon\.ico|styles\.css|script\.js)',
-                  r'\1="/\2', page)
+    # 3c) a Wolt-link az angol felületre (a /hu/hun/ a magyar Woltot nyitotta meg)
+    page = page.replace('https://wolt.com/hu/hun/', 'https://wolt.com/en/hun/')
+
+    # 3d) a kiszerelések tizedesjele angolul pont. A "(0,33 / 0,5 l)" <em>-ben áll,
+    #     data-en nélkül, ezért magyar vesszővel került az angol oldalra — miközben
+    #     a boroknál pont szerepelt. Mintázatra cseréljük, hogy új sor is kövesse.
+    page = re.sub(r'\((\d[\d,.]*(?:\s*/\s*\d[\d,.]*)*)(\s*l\))',
+                  lambda m: '(' + m.group(1).replace(',', '.') + m.group(2), page)
+
+    # 4) relatív hivatkozások gyökérrelatívvá (az /en/ alkönyvtár miatt).
+    #    MINDEN attribútumra, nem csak src/href-re. 2026-11-15-ig csak az a kettő
+    #    szerepelt itt, ezért a data-full (a 48 étlapfotó nagyított változata)
+    #    relatív maradt: az /en/ oldalon a lightbox az /en/assets/... címet kérte,
+    #    ami 404, így minden étlapfotó nagyítása törött képet adott. Lásd MISTAKES.md.
+    HELYI_UTVONAL = r'(assets/|favicon\.ico|styles\.css|script\.js)'
+    page = re.sub(r'(\s[a-zA-Z0-9-]+)="' + HELYI_UTVONAL, r'\1="/\2', page)
+
+    # 4b) Fail loud: ha bármelyik attribútum helyi útvonallal relatív maradt, bukjon
+    #     el a generálás. Egy új útvonalas attribútum különben csendben 404-eket
+    #     tenne ki, és a hiba csak a böngészőben látszana.
+    maradt = re.findall(r'\s([a-zA-Z0-9-]+)="' + HELYI_UTVONAL + r'[^"]*"', page)
+    if maradt:
+        nevek = sorted({a for a, _ in maradt})
+        raise SystemExit(
+            "HIBA: az angol oldalon relatív helyi útvonal maradt ezekben az "
+            f"attribútumokban: {nevek} ({len(maradt)} db). Az /en/ alkönyvtárból "
+            "ezek 404-et adnak. Vedd fel a 4) pont átírásába."
+        )
 
     # 5) FAQ strukturált adat angolul
     faq = build_faq_jsonld(page)

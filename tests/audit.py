@@ -243,6 +243,36 @@ check("az angol oldal nem a magyar jogi oldalra linkel",
       'href="/adatvedelem/' not in _en,
       f"{_en.count('href=' + chr(34) + '/adatvedelem/')} hivatkozás")
 
+# Az /en/ alkönyvtárból a relatív útvonal 404. A data-full 48 étlapfotón relatív
+# maradt, mert a generátor csak a src és href attribútumokat írta át — minden
+# nagyítás törött képet adott. Ez a réteg a forrásból is látja.
+_rel = re.findall(r'\s([a-zA-Z0-9-]+)="(?:assets/|favicon\.ico|styles\.css|script\.js)[^"]*"', _en)
+check("az angol oldalon nincs relatív képútvonal",
+      not _rel, f"{len(_rel)} db: {sorted(set(_rel))}")
+
+# A magyar Wolt-felület angol vendégnek zsákutca.
+check("az angol oldal az angol Wolt-felületre linkel",
+      "wolt.com/hu/" not in _en, f"{_en.count('wolt.com/hu/')} hivatkozás")
+
+# Magyar tizedesvessző az angol oldalon: a hero "4,2"-je data-en nélkül maradt,
+# az italok kiszerelése "(0,33 / 0,5 l)" szintén. Vessző + EGY jegy a minta;
+# az angol ezres tagolás ("3,290") három jegyet követ, azt nem érinti.
+_vesszo = [m.group(0) for m in re.finditer(r'\d,\d(?!\d)', re.sub(r'<[^>]+>', ' ', _en))]
+check("az angol oldalon nincs magyar tizedesvessző",
+      not _vesszo, f"{len(_vesszo)} db: {sorted(set(_vesszo))}")
+
+# Magyarul fordítva: a tizedesjel vessző.
+_pont = [m.group(0) for m in re.finditer(r'\(\d+\.\d+[^)]*l\)', html)]
+check("a magyar oldalon a kiszerelés tizedesjele vessző",
+      not _pont, f"{len(_pont)} db: {_pont}")
+
+# Az ezres tagolásban nem törő szóköz kell: sima szóközzel a "4 490" telefonon
+# két sorra esett, és a vendég "4"-et meg "490"-et látott.
+_sima = [m.group(1) for m in re.finditer(r'<span class="mi-price">([^<]*)</span>', html)
+         if re.search(r'\d \d{3}', m.group(1))]
+check("az árak ezres tagolása nem törő szóköz",
+      not _sima, f"{len(_sima)} sor, pl. {_sima[0] if _sima else ''}")
+
 # Az Akismet az űrlap teljes tartalmát látja — adatfeldolgozóként nevesíteni kell.
 for _name, _path in (("magyar", os.path.join(SITE, "adatvedelem", "index.html")),
                      ("angol", os.path.join(SITE, "en", "privacy", "index.html"))):
