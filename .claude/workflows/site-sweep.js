@@ -30,7 +30,7 @@ TÉNYEK, amiket ne kelljen kitalálnod:
 - Az oldal Claude Code-dal készült, a tulajdonos irányításával. NEM "hand-coded".
 
 AMI MÁR AUTOMATIKUSAN ELLENŐRZŐTT (ne ezekre pazarold az időt):
-- 60 szöveges ellenőrzés (tests/audit.py) + 45 renderelési ellenőrzés igazi böngészőben
+- 90 szöveges ellenőrzés (tests/audit.py) + 72 renderelési ellenőrzés igazi böngészőben
   (tests/render-check.py), minden push-ra, plusz hetente az ÉLES oldalon is.
   Ezek nézik: dokumentumnyelv, alt/aria-label fordítottság, adatvédelmi link megléte,
   űrlapmezők száma és honeypot, billentyűzetes elérés, fókuszkezelés, nulla süti,
@@ -50,6 +50,16 @@ ISMERT, NYITOTT TÉTELEK (ezeket ne "fedezd fel" újra, legfeljebb az állapotuk
 - Az SPF a régi szolgáltatót engedélyezi (_spf.m1.websupport.sk), nincs DKIM, nincs DMARC.
 - A Foodora-listázás él, CLOSED státusszal, régi címmel.
 - A Google-profil a szálloda alatt jeleníti meg az éttermet.
+- Az étterem nem szerepel a hivatalos Thai SELECT regiszterben: a bejegyzés a régi címet
+  viszi és inaktívnak jelölt, pedig a tanúsítvány 2027-ig él.
+- A rendezvény-űrlap után nincs saját köszönőoldal; a Netlify alapértelmezettje jön.
+- AZ ÉLES OLDAL ELMARADT A REPÓTÓL: a kint lévő kód a 2026-10-14-i. Ezért élesben most is
+  törött az angol oldal 48 étlapfotó-nagyítása (/en/assets/... → 404). Ez ISMERT és a
+  repóban már javítva, csak push-ra vár — NE jelentsd új találatként. Amit az éles oldalon
+  mérsz, előbb vesd össze a repóval.
+- Az angol szöveget 2026-11-15-én négy független átnézés vizsgálta; 76 javaslat vár
+  jóváhagyásra a .claude/javaslatok/ mappában. Angol fogalmazási javaslatot csak akkor
+  hozz, ha azon a listán nincs rajta.
 
 SZABÁLY: minden állításodat mérd vagy forrással támaszd alá. Ha tippelsz, írd oda, hogy
 tipp. Egy magabiztos téves állítás egy elveszett délutánt ér — a legutóbbi körben három
