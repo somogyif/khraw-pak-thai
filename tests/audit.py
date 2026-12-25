@@ -288,11 +288,14 @@ for _cls in _ARELEMEK:
 # állna egymás mellett (a kártyákon 3,590 Ft, az étlapsorokban 3 590), és a
 # kontinentális olvasó a „3,590”-et 3,59-nek is értheti. 2026-12-25-ig négy kártya
 # és egy leírás így állt.
+# A telefonszám nem ár: a „+36 70 616 8263” beleillik az ezres mintába.
+_TEL = re.compile(r"\+36[\d  /-]+")
 for _m in re.finditer(r'data-en="([^"]*)"', html):
-    if re.search(r"\d \d{3}", _m.group(1)):
-        _sima.append(f"data-en: {_m.group(1)[:50]}")
-    if re.search(r"\d,\d{3}", _m.group(1)):
-        _sima.append(f"data-en (vessző): {_m.group(1)[:50]}")
+    _v = _TEL.sub(" ", _m.group(1))
+    if re.search(r"\d \d{3}", _v):
+        _sima.append(f"data-en: {_v[:50]}")
+    if re.search(r"\d,\d{3}", _v):
+        _sima.append(f"data-en (vessző): {_v[:50]}")
 check("az árak ezres tagolása nem törő szóköz",
       not _sima, f"{len(_sima)} hely, pl. {_sima[0] if _sima else ''}")
 
@@ -322,6 +325,7 @@ _NEM_AR = {"2023", "2026", "1068", "1024", "2024", "2025"}
 def _arak(_t):
     _t = re.sub(r"<[^>]+>", "", _t)
     _t = _t.replace("&nbsp;", " ").replace("\xa0", " ")
+    _t = re.sub(r"\+36[\d  /-]+", " ", _t)   # telefonszám: nem ár
     return [re.sub(r"[  ,.]", "", _x) for _x in re.findall(r"\d[\d  ,.]*\d|\d", _t)
             if len(re.sub(r"[  ,.]", "", _x)) >= 3 and re.sub(r"[  ,.]", "", _x) not in _NEM_AR]
 _elter = []

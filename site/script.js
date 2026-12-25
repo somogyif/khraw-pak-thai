@@ -66,7 +66,7 @@
     }
     var open = h >= 11 && h < 22;
     if(lang === 'en'){
-      el.textContent = open ? '● Open now – until 22:00' : '● Currently closed – opens at 11:00';
+      el.textContent = open ? '● Open now – until 22:00' : '● Closed right now – open again from 11:00';
     } else {
       el.textContent = open ? '● Most nyitva – 22:00-ig' : '● Jelenleg zárva – nyitás 11:00-kor';
     }
