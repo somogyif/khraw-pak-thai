@@ -36,7 +36,7 @@ payments. Keep it that way unless there is a clear reason not to.
 5. **Hungarian copy must read as native Hungarian**, not as a translation. No
    truncated fragments as headings, no clumsy word repetition.
 6. **Two test layers, and both must pass.**
-   - `python3 tests/audit.py` — 92 checks, dependency-free, in the pre-commit hook.
+   - `python3 tests/audit.py` — 93 checks, dependency-free, in the pre-commit hook.
      Reads the files as text.
    - `tests/render-check.py` — 72 checks in a real browser, in CI on every push, and
      weekly against production. Reads what the browser *produces*.

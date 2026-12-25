@@ -81,7 +81,7 @@ page in a browser**.
 ### So I built the check that could see them
 
 ```
-tests/audit.py         92 checks · no dependencies · runs in a second · pre-commit gate
+tests/audit.py         93 checks · no dependencies · runs in a second · pre-commit gate
 tests/render-check.py  72 checks · real browser · every push, and weekly against production
 ```
 
@@ -208,7 +208,7 @@ telling customers we were closed.
 
 ## Where it stands
 
-92 automated text checks and 72 browser checks, green, on every push. Weekly
+93 automated text checks and 72 browser checks, green, on every push. Weekly
 verification against production. A written rules file, a mistakes log, and a quarterly
 review that must convert every confirmed finding into a permanent check.
 

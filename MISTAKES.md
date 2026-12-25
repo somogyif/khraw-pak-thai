@@ -9,6 +9,53 @@ ami **másodszor** fordult elő.
 
 ---
 
+## 2026-12-25 — Az ár a magyar szövegben frissült, a fordításban nem
+
+**Mi történt.** Az 55 ár frissítésekor az elemek szövegét írtam át. A főoldali
+ételkártyákon az angol ár nem a szövegben van, hanem a `data-en` attribútumban — és
+azokhoz nem nyúltam. Három kártya úgy ment ki élesbe, hogy a magyar oldal 3 590 /
+5 510 / 3 750 Ft-ot mutatott, az angol ugyanazokra az ételekre 3 290 / 5 310 /
+3 550-et. Amit a vendégnek az étel áráról mondtunk, attól függött, melyik nyelven
+olvasta.
+
+**Miért nem bukott el semmi.** Volt ellenőrzés a `data-en`-ben álló árakra — de a
+*formátumukat* mérte (ezres tagolás nem törő szóközzel), az *értéküket* soha. A
+formátum végig helyes volt. Pont az a néma romlás, amit a 9. szabály tilt, és
+fogyasztóvédelmi kockázat is: a Fttv. szerint az ár megtévesztő tájékoztatás tárgya.
+
+**A gyökér-ok.** Az ár két helyen él ugyanarról a tételről, és a szerkesztés az
+egyiket célozta. Ahol egy adat duplán szerepel, ott az egyezésüket kell mérni, nem
+külön-külön a helyességüket.
+
+**Ami megakadályozza.** Új ellenőrzés: minden `data-en` számait összeveti annak az
+elemnek a számaival, amit fordít. Szándékos regresszióval igazolva — a régi 3 290
+visszatéve az audit megnevezi és elbukik.
+
+---
+
+## 2026-12-25 — A tétel neve csak a kép alt-jában maradt meg
+
+**Mi történt.** A galuskából kétváltozatos csoport lett (hagyományos és sajtos). A
+két sor neve „Hagyományos" és „Sajtos" lett — a „galuska" szó sehol nem jelent meg a
+látható szövegben. A csoport neve ott volt a kép `alt`-jában, amit a látó vendég nem
+olvas. Két jelző állt két ár mellett, étel nélkül.
+
+**Miért nem bukott el semmi.** A HTML ép volt, az `alt` megvolt, mindkét változatnak
+volt ára — az összes meglévő ellenőrzés elégedett volt. Ugyanaz a minta, mint pár
+órával korábban az ár nélküli ételfotónál: a szerkezeti átalakítás elvitt valamit,
+ami egyik rétegnek sem hiányzott.
+
+**A gyökér-ok.** Egyetlen tételből csoportot csinálva a név logikai helye
+megváltozik: tételnél a sor neve, csoportnál a változatok fölött kellene állnia. A
+képleírást használtam névként, pedig az csak a képernyőolvasóhoz szól.
+
+**Ami megakadályozza.** Új ellenőrzés: a csoport nevének legalább egy szótöve
+jelenjen meg a látható szövegben (változatnevek vagy csoportleírás). A mai hibás
+állapot visszatéve az audit megnevezi — igazolva. A szabály mind az öt meglévő
+csoportra áll, a „Sült burgonya" → „Hasábburgonya" fajta eltérésekre is.
+
+---
+
 ## 2026-12-25 — Tétel törlése után ár nélküli ételfotó maradt az étlapon
 
 **Mi történt.** A frissen nyomtatott étlap szerint két Tempura Cordon Bleu

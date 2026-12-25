@@ -326,6 +326,28 @@ for _m in re.finditer(r'<(\w+)[^>]*\bdata-en="([^"]*)"[^>]*>(.*?)</\1>', html, r
 check("a fordításban ugyanaz az ár áll, mint a magyar szövegben",
       not _elter, f"{len(_elter)} db: {_elter[:3]}")
 
+# A csoport neve csak a kép alt-jában él. 2026-12-25-én a galuskából kétváltozatos
+# csoport lett, és a két sor neve „Hagyományos” és „Sajtos” maradt: a vendég két
+# jelzőt látott ár mellett, de sehol nem állt, hogy galuskáról van szó. A név ott
+# volt a kép alt-jában — amit a látó vendég nem olvas. Megint néma romlás: a HTML
+# ép, az ár megvan, mégis azonosíthatatlan a tétel. Kell, hogy a csoport nevének
+# legalább egy szótöve megjelenjen a LÁTHATÓ szövegben (változatnevek vagy leírás).
+def _tovek(_sz):
+    return {_w[:5].lower() for _w in re.findall(r"[^\W\d_]+", _sz, re.U) if len(_w) > 3}
+_nevtelen = []
+for _m in re.finditer(r'<div class="mi-group">(.*?)</div>\s*</div>', html, re.S):
+    _b = _m.group(1)
+    _alt = re.search(r'alt="([^"]*)"', _b)
+    if not _alt:
+        continue
+    _lathato = " ".join(re.findall(r'class="v-name"[^>]*>([^<]*)', _b)) + " " + \
+               " ".join(re.findall(r'class="mi-gdesc"[^>]*>([^<]*)', _b))
+    _lt = _lathato.lower()
+    if not any(_t in _lt for _t in _tovek(_alt.group(1))):
+        _nevtelen.append(_alt.group(1))
+check("a menücsoport neve a látható szövegben is szerepel, nem csak a kép alt-jában",
+      not _nevtelen, f"{len(_nevtelen)} db: {_nevtelen}")
+
 # Az Akismet az űrlap teljes tartalmát látja — adatfeldolgozóként nevesíteni kell.
 for _name, _path in (("magyar", os.path.join(SITE, "adatvedelem", "index.html")),
                      ("angol", os.path.join(SITE, "en", "privacy", "index.html"))):
