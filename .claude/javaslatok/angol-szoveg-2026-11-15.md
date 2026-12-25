@@ -1,6 +1,32 @@
 # Angol szöveg — javaslatok jóváhagyásra
 
-**Dátum:** 2026-11-15 · **Állapot:** javaslat, semmi nincs alkalmazva
+**Dátum:** 2026-11-15 · **Átnézve és részben alkalmazva:** 2026-12-25
+
+> ## Állapot 2026-12-25-én
+>
+> Végignézve. **43 angol szöveg megváltozott** öt commitban (`645616f`…`ac2175d`),
+> és **négy új ellenőrzés** került be, amiért a 92 → 94 lett. Mérve: az audit 94/94
+> zöld, mindegyik új kapu szándékos regresszióval igazolva.
+>
+> **Ami bekerült:** az 1. szakasz ételnevei és leírásai (a tisztán fordítási hibák),
+> a 3. szakasz GYIK- és űrlapszövegei, és a 4. szakasz mért következetlenségeiből
+> négy: a helyesírási regiszter, a hiányjel, a navigáció sorrendje és az
+> árformátum.
+>
+> **Ami szándékosan kimaradt:** a 2. szakasz egésze (hero, történet, Thai SELECT —
+> ez a márkaüzenet, Ferenc döntése), a 3. szakaszból a véleményszakasz szövegezése
+> és a rendezvény-eyebrow, a 4. szakaszból a „Reviews” címke és a magyar fogások
+> háromszori felsorolása, és az 5. szakasz **mind a 19 ténykérdése**.
+>
+> **Az átnézés közben előkerült, amit ez a fájl nem tartalmazott:** három főoldali
+> kártyán az angol ár a december 25-i frissítés után is a régi maradt, és úgy ment
+> ki élesbe (a magyar oldal 3 590 / 5 510 / 3 750 Ft-ot mutatott, az angol
+> 3 290 / 5 310 / 3 550-et). Lásd `MISTAKES.md`.
+>
+> **Új, az átnézés óta nyílt kérdés:** a GYIK hangneme most nyelvenként eltér — az
+> angol vendéghangú lett („Where exactly are you?”), a magyar keresőszavas maradt
+> („Hol található a Khraw Pak Thai?”). Ez az 5. szakasz utolsó kérdése, és most már
+> döntést kíván, nem csak választ.
 
 Négy egymástól független átnézés, külön szemüvegekkel. Minden sor a magyar forrás
 (`site/index.html`) egy `data-en` attribútumára vonatkozik — az angol oldal generált,
