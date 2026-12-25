@@ -72,9 +72,22 @@ vált commitokat. Ez pontosan a globális 10. szabály esete.
 szerinti törlési kérést a `privacy@github.com` címre. A levél szövege:
 `GITHUB-ADATTORLESI-KERES.md` (követetlen, a régi címet nem tartalmazza).
 
-**Határidő:** érdemi válasz jellemzően 30 napon belül, azaz **2027-01-24-ig**. Ha addig
-nem jön, érdemes megsürgetni; elutasítás esetén az indokolás kötelező, és a NAIH-nál
-panasz tehető. **Addig a backupot ne töröld.**
+**2026-12-25, pár perccel később:** megjött a GitHub Privacy **automatikus** válasza.
+Nem döntés és nem elutasítás — a levél maga írja, hogy a beérkező leveleket elolvassák,
+ez csak az azonnali visszajelzés. Tartalma általános úttár; a mi esetünkre illő pontja
+(*„Remove sensitive information from a repository"*) **ugyanarra a doksira mutat, amelyet
+már megmértünk**, és amely a Supporthoz küld — az pedig kimondja, hogy nem távolít el
+nem érzékeny adatot. Az auto-reply tehát visszairányít a zsákutcába, de ez semmit nem
+jelent: nem olvasta a kérést.
+
+**Határidő:** a GDPR szerint érdemi választ egy hónapon belül kell adni, azaz
+**2027-01-24-ig**. Az automatikus válasz ebbe nem számít bele.
+
+**Ha az érdemi válasz is csak a Support-doksit ismétli**, az nem GDPR-konform válasz egy
+17. cikk szerinti kérésre. Akkor: egyszer megsürgetni, hivatkozva arra, hogy ez data
+subject request, nem terméktámogatási kérdés — utána NAIH-panasz.
+
+**A backupot addig ne töröld.**
 
 **Fontos arány:** a cím Ferenc saját egyetemi címe, nem titok és nem harmadik fél adata,
 és csak a pontos SHA ismeretében kérhető le. Nem igényel pánikot, de lezárni csak a
