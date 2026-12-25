@@ -27,7 +27,8 @@
 > terére, tehát az „overlooking” marad · a napi menü kínálata állandó, ezért az angol
 > neve `Lunch menu` / `Set lunch menu` lett · a Panang földimogyoró-tartalma nem
 > ismert, de az allergén-tájékoztatás az étlapon és az oldalon is ott van, tehát a
-> leírás nem változik. **Marad 16 ténykérdés.**
+> leírás nem változik. **Marad 16 ténykérdés, plusz egy új:** hány fogás a napi menü?
+> Az oldal kettőt állít, a konyha nem erősítette meg.
 >
 > **Új, az átnézés óta nyílt kérdés:** a GYIK hangneme most nyelvenként eltér — az
 > angol vendéghangú lett („Where exactly are you?”), a magyar keresőszavas maradt
@@ -180,9 +181,18 @@ Ezek **ténykérdések**, nem szövegezés. Amíg nincs rájuk válasz, nem nyú
 - A **halételek** milyen halból? *(A `sea fish` angolul szokatlan.)*
 - A **Panang curry ára** — byte-azonos a Pad Thaijal és a Pad See Ew-val, ~1 200 Ft-tal drágább a másik három currynél. Szándékos vagy másolás?
 - ~~A **napi menü** kínálata állandó vagy naponta változik?~~ **MEGVÁLASZOLVA 2026-12-25:**
-  állandó — az oldal öt előételt/levest és négy főételt sorol konkrétan, és a frissen
-  nyomtatott tábla ugyanezeket. **Alkalmazva:** `Daily menu` → `Lunch menu` (3 helyen),
-  `Daily offer · lunch` → `Weekday lunch · two courses`, `Daily lunch menu` → `Set lunch menu`.
+  állandó. **Forrás: Ferenc szava** — a tételek adottak, és közülük lehet választani.
+  Az oldal öt előételt/levest és négy főételt sorol konkrétan. **A nyomtatott tábla
+  tételeit nem mértem**: a 2026-12-25-i árösszevetés csak az időt (11:00 → 12:00) és az
+  árat (3 490 → 4 290) rögzítette róla. Előbb azt írtam ide, hogy a tábla ugyanezeket
+  sorolja — ez mérés nélküli állítás volt, javítva.
+  **Alkalmazva:** `Daily menu` → `Lunch menu` (3 helyen), `Daily offer · lunch` →
+  `Weekday lunch`, `Daily lunch menu` → `Set lunch menu`.
+  **Nyitva maradt: hány fogás a menü?** Ferenc nem tudja. A feliratba először
+  „two courses”-t írtam — kivettem, mert állítás lett volna. De a szekció leírása
+  mindkét nyelven állítja („Válassz egy előételt vagy levest, majd egy főételt” /
+  „Choose a starter or soup, then a main course”), és ezt a mondatot senki nem
+  erősítette meg. **Ellenőrizendő a konyhában vagy a nyomtatott táblán.**
 
 **Tények, ahol az angol többet állít a magyarnál**
 - Az **Angus burgeren cheddar** van? *(Magyarul „olvadt sajt", angolul „melted cheddar".)*
