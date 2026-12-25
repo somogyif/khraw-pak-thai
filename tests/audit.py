@@ -284,9 +284,15 @@ for _cls in _ARELEMEK:
             _sima.append(f"{_cls}: {_t.strip()}")
 # Az árak egy része a data-en attribútum ÉRTÉKÉBEN is ott van (pl. "from 1 790"),
 # ami az angol oldalra kerül ki. Az elemtartalom vizsgálata azt nem látja.
+# A vesszős tagolás is hiba itt: az angol oldalon ettől kétféle ezres elválasztó
+# állna egymás mellett (a kártyákon 3,590 Ft, az étlapsorokban 3 590), és a
+# kontinentális olvasó a „3,590”-et 3,59-nek is értheti. 2026-12-25-ig négy kártya
+# és egy leírás így állt.
 for _m in re.finditer(r'data-en="([^"]*)"', html):
     if re.search(r"\d \d{3}", _m.group(1)):
         _sima.append(f"data-en: {_m.group(1)[:50]}")
+    if re.search(r"\d,\d{3}", _m.group(1)):
+        _sima.append(f"data-en (vessző): {_m.group(1)[:50]}")
 check("az árak ezres tagolása nem törő szóköz",
       not _sima, f"{len(_sima)} hely, pl. {_sima[0] if _sima else ''}")
 
