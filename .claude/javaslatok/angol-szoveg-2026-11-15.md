@@ -27,8 +27,8 @@
 > terére, tehát az „overlooking” marad · a napi menü kínálata állandó, ezért az angol
 > neve `Lunch menu` / `Set lunch menu` lett · a Panang földimogyoró-tartalma nem
 > ismert, de az allergén-tájékoztatás az étlapon és az oldalon is ott van, tehát a
-> leírás nem változik. **Marad 16 ténykérdés, plusz egy új:** hány fogás a napi menü?
-> Az oldal kettőt állít, a konyha nem erősítette meg.
+> leírás nem változik · a napi menü **két fogás** (előétel vagy leves + főétel), tehát
+> az oldal leírása pontos. **Marad 16 ténykérdés.**
 >
 > **Új, az átnézés óta nyílt kérdés:** a GYIK hangneme most nyelvenként eltér — az
 > angol vendéghangú lett („Where exactly are you?”), a magyar keresőszavas maradt
@@ -188,11 +188,11 @@ Ezek **ténykérdések**, nem szövegezés. Amíg nincs rájuk válasz, nem nyú
   sorolja — ez mérés nélküli állítás volt, javítva.
   **Alkalmazva:** `Daily menu` → `Lunch menu` (3 helyen), `Daily offer · lunch` →
   `Weekday lunch`, `Daily lunch menu` → `Set lunch menu`.
-  **Nyitva maradt: hány fogás a menü?** Ferenc nem tudja. A feliratba először
-  „two courses”-t írtam — kivettem, mert állítás lett volna. De a szekció leírása
-  mindkét nyelven állítja („Válassz egy előételt vagy levest, majd egy főételt” /
-  „Choose a starter or soup, then a main course”), és ezt a mondatot senki nem
-  erősítette meg. **Ellenőrizendő a konyhában vagy a nyomtatott táblán.**
+  **A fogásszám is megválaszolva (Ferenc, 2026-12-25):** két fogás — egy előétel
+  **vagy** leves, plusz egy főétel. A szekció leírása tehát pontos volt. A felirat
+  eddig megismételte a közvetlenül alatta álló címet („Napi menü · ebéd” / „Napi
+  menü”), ezért most az ajánlat lényegét mondja: **„Két fogás, fix áron”** /
+  **„Two courses, one price”**.
 
 **Tények, ahol az angol többet állít a magyarnál**
 - Az **Angus burgeren cheddar** van? *(Magyarul „olvadt sajt", angolul „melted cheddar".)*
