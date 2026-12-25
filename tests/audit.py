@@ -290,6 +290,22 @@ for _m in re.finditer(r'data-en="([^"]*)"', html):
 check("az árak ezres tagolása nem törő szóköz",
       not _sima, f"{len(_sima)} hely, pl. {_sima[0] if _sima else ''}")
 
+# Ár nélküli menüelem. 2026-12-25-én két Cordon Bleu változat kikerült a
+# kínálatból, és a törlésük után a csoport kerete, fotója és leírása ott maradt
+# NULLA tétellel és nulla árral: a vendég egy ár nélküli ételfotót látott volna.
+# A HTML érvényes maradt, tehát semmi nem bukott el tőle — pontosan az a néma
+# romlás, amit a 9. szabály tilt. Egy árat minden menüelemnek hordoznia kell.
+_ures = []
+for _m in re.finditer(r'<div class="mi-group">(.*?)</div>\s*</div>', html, re.S):
+    if "price" not in _m.group(1):
+        _nev = re.search(r'alt="([^"]*)"', _m.group(1))
+        _ures.append(f"mi-group: {_nev.group(1) if _nev else '?'}")
+for _m in re.finditer(r'<div class="mi">(?:(?!<div class="mi).)*?</div>\s*(?=<div class="mi|</div>)', html, re.S):
+    if "price" not in _m.group(0) and "mi-name" in _m.group(0):
+        _nev = re.search(r'class="mi-name"[^>]*>([^<]*)', _m.group(0))
+        _ures.append(f"mi: {_nev.group(1) if _nev else '?'}")
+check("minden menüelemnek van ára", not _ures, f"{len(_ures)} db: {_ures[:3]}")
+
 # Az Akismet az űrlap teljes tartalmát látja — adatfeldolgozóként nevesíteni kell.
 for _name, _path in (("magyar", os.path.join(SITE, "adatvedelem", "index.html")),
                      ("angol", os.path.join(SITE, "en", "privacy", "index.html"))):
