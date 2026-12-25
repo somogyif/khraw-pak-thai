@@ -33,6 +33,38 @@ if [ -n "$leaks" ]; then
 fi
 echo "  ✓ nincs titok a staged tartalomban"
 
+# --- 1b) magán e-mail-cím a staged tartalomban -------------------------------
+# 2026-12-25: egy `git add -A` behúzta a GitHub-nak szóló adattörlési kérelem
+# munkafájlját, benne Ferenc nevével és magáncímével. A repó publikus. A titok-
+# szkenner nem fogta: ez nem titok, hanem személyes adat. Semmi nem ment ki —
+# a push előtti mérés megtalálta, a történetet átírtam.
+#
+# Fehérlista, nem feketelista: a feketelistához ide kellene írni a védendő
+# címeket, amivel maga a hook szivárogtatna, és minden új cím átcsúszna rajta.
+# Ami itt nincs, az megállítja a commitot — ha legitim, bővítsd tudatosan.
+ENGEDETT_EMAIL='flexnfresh2023@gmail\.com|privacy@netlify\.com|ugyfelszolgalat@naih\.hu|bekelteto\.testulet@bkik\.hu|privacy@github\.com|thaiselect@ditp\.go\.th|[0-9]+\+[a-z0-9-]+@users\.noreply\.github\.com|[a-z0-9._%+-]+@example\.(com|org|net)'
+EMAIL_RE='[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+
+idegen=""
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  while IFS= read -r cim; do
+    [ -z "$cim" ] && continue
+    if ! printf '%s' "$cim" | grep -qEi "^(${ENGEDETT_EMAIL})$"; then
+      idegen="${idegen}    - ${f}: ${cim}\n"
+    fi
+  done < <(git show ":$f" 2>/dev/null | grep -ohE "$EMAIL_RE" | sort -u)
+done < <(git diff --cached --name-only --diff-filter=ACM)
+
+if [ -n "$idegen" ]; then
+  echo "  ✗ fehérlistán kívüli e-mail-cím a commitolandó tartalomban:"
+  printf "%b" "$idegen"
+  echo "  A commit leállt. Ha magáncím: vedd ki, és tedd .gitignore-ba a fájlt."
+  echo "  Ha legitim (új szolgáltató, hatóság): bővítsd az ENGEDETT_EMAIL listát."
+  exit 1
+fi
+echo "  ✓ nincs fehérlistán kívüli e-mail-cím"
+
 # --- 2) oldal-audit ----------------------------------------------------------
 if ! python3 tests/audit.py > /tmp/kpt-audit.log 2>&1; then
   echo "  ✗ az oldal-audit elbukott:"

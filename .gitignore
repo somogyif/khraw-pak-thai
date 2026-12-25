@@ -9,3 +9,11 @@
 *~
 .claude/launch.json
 .venv/
+
+# Munkafájlok, amik SOHA nem kerülhetnek a publikus repóba.
+# 2026-12-25-én egy `git add -A` behúzta a GitHub-nak szóló adattörlési kérelmet,
+# benne Ferenc nevével és magáncímével. Semmi nem ment ki — a push előtti mérés
+# megtalálta, a történetet átírtam —, de a véletlen behúzás ellen itt a kapu.
+GITHUB-ADATTORLESI-KERES.md
+PORTFOLIO-CASE-STUDY.md
+.claude/javaslatok/arak-2026-12-25.md

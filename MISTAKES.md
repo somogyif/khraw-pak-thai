@@ -9,6 +9,40 @@ ami **másodszor** fordult elő.
 
 ---
 
+## 2026-12-25 — Egy `git add -A` behúzta Ferenc magáncímét a publikus repóba
+
+**Mi történt.** Az angol szövegjavítások commitolásakor `git add -A`-t futtattam.
+Három szándékosan követetlen munkafájl került be vele, köztük a GitHub-nak szóló
+adattörlési kérelem — Ferenc nevével és magáncímével. A repó publikus.
+
+**Mi NEM történt.** Semmi nem került ki. Mérve: `origin/main` a reggeli `ce1c649`-en
+állt, a hat commit lokális volt, és a három fájl **nulla kiküldött commitban**
+szerepelt. A push előtti kötelező mérés találta meg — pontosan arra való.
+
+**Miért nem fogta a kapu.** A pre-commit hook titkokat keres (kulcs, token, privát
+kulcs). Ez nem titok, hanem **személyes adat**. A hook mintái közül egyik sem
+illeszkedik egy e-mail-címre, és a `git add -A` nem kérdez.
+
+**A gyökér-ok.** Kényelemből írtam `-A`-t ahelyett, hogy felsoroltam volna a
+fájlokat. Ahol a repó publikus, a „mindent hozzáad" parancs alapértelmezésben
+veszélyes, nem kényelmes.
+
+**Ami megakadályozza — két réteg.**
+1. `.gitignore`: a három fájl meg sem jelenik a `git status`-ban, tehát `-A` sem
+   húzza be. Igazolva.
+2. A hook új, **fehérlistás** e-mail-ellenőrzése: ami nincs a listán (céges,
+   hatósági és noreply-címek), az megállítja a commitot. `git add -f`-fel
+   igazolva: megnevezi mindkét magáncímet és leáll. Szándékosan fehérlista —
+   feketelistához magába a hookba kellene írni a védendő címeket, amivel a hook
+   maga szivárogtatna, és minden új cím átcsúszna rajta.
+
+**A történet.** A hat lokális commitot `git filter-branch --index-filter`-rel
+írtam át, teljes mentés után (`../khraw-pak-thai-backup-2026-12-25-elott.bundle`,
+`git bundle verify`-val ellenőrizve). A fájlok a munkafában megmaradtak, változatlan
+tartalommal — a sorszámuk (116 / 301 / 134) ellenőrizve.
+
+---
+
 ## 2026-12-25 — Az ár a magyar szövegben frissült, a fordításban nem
 
 **Mi történt.** Az 55 ár frissítésekor az elemek szövegét írtam át. A főoldali
