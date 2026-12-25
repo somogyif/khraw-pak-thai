@@ -250,6 +250,11 @@ h2{font-size:clamp(1.9rem,4vw,2.9rem)}
 .mi-name{font-weight:600;color:var(--ink)}
 .mi-name em{font-style:normal;color:#7a7458;font-weight:500;font-size:.92em}
 .mi-desc{font-size:.85rem;color:#6f6a55;margin-top:2px;max-width:34em}
+/* Vegyes lista: ha a csoport többi tételének van képe, a kép nélküli is tartsa a sort.
+   2026-12-25 előtt minden kép nélküli tétel italcsoportban állt, ahol egyiknek sincs képe;
+   az első vegyes csoportban (friss saláta a köretek, fagylalt a desszertek közt) a neve
+   kiugrott a bal szélre, és megtörte a lista ritmusát. 62px kép + 14px rés = 76px. */
+.menu-group:has(.mi-thumb) .mi:not(:has(.mi-thumb)){padding-left:76px}
 .mi-price{font-family:var(--font-head);font-weight:600;color:var(--green);white-space:nowrap;flex-shrink:0}
 
 /* ===== lightbox (kép nagyítás) ===== */
