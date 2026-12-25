@@ -5,7 +5,7 @@
 > ## Állapot 2026-12-25-én
 >
 > Végignézve. **43 angol szöveg megváltozott** öt commitban (`645616f`…`ac2175d`),
-> és **négy új ellenőrzés** került be, amiért a 92 → 94 lett. Mérve: az audit 94/94
+> és **három új ellenőrzés** került be, amitől a 91 → 94 lett. Mérve: az audit 94/94
 > zöld, mindegyik új kapu szándékos regresszióval igazolva.
 >
 > **Ami bekerült:** az 1. szakasz ételnevei és leírásai (a tisztán fordítási hibák),
