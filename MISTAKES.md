@@ -9,6 +9,33 @@ ami **másodszor** fordult elő.
 
 ---
 
+## 2026-12-25 — Tétel törlése után ár nélküli ételfotó maradt az étlapon
+
+**Mi történt.** A frissen nyomtatott étlap szerint két Tempura Cordon Bleu
+változat kikerült a kínálatból. A törlésük pontos volt: mindkét `mi-var` sor
+eltűnt. A csoport **kerete, fotója és leírása viszont ott maradt** — nulla
+tétellel és nulla árral. A vendég egy ételfotót látott volna leírással, ár
+nélkül, egy olyan fogásról, amit már nem is lehet rendelni.
+
+A hibát a renderelt oldal átnézése fogta meg, nem a teszt. **Semmi nem bukott
+el tőle:** a HTML érvényes maradt, a 90 szöveges ellenőrzés zöld volt, és a
+böngészős réteg sem nézte. Ha nem nézek rá, kimegy élesbe.
+
+**Gyökérok.** A törlés a *sorokra* irányult, a *csoportra* nem. Egy csoport
+akkor is létező, jól formált HTML, ha üres — a szerkezeti épség nem jelenti,
+hogy van benne mondanivaló. A tesztrétegek addig a jelölés helyességét mérték
+(van-e alt, nem törő szóköz-e az ezres tagolás), azt nem, hogy **minden
+megjelenő menüelem hordoz-e árat**. Egy étlapon ez a tartalom minimuma.
+
+**Megelőzés.**
+- `audit.py`: „minden menüelemnek van ára” — minden `mi-group` és `mi`
+  elemnek tartalmaznia kell árat. Az ellenőrzés bizonyítottan fog: egy
+  visszatett ár nélküli csoporttal elbukik, eltávolítva zöld.
+- A tanulság általánosabb: **a tétel törlése nem a sor törlése.** Ha egy
+  csoport utolsó változata megy ki, a csoport megy vele; ha egy marad, a
+  csoport önálló tétellé válik (így lett a marhapörkölt önálló, amikor a
+  vadpörkölt kikerült).
+
 ## 2026-11-15 — A nagyító 71 napig törött képet adott az angol oldalon
 
 **Mi történt.** Az `/en/` oldalon mind a 48 étlapfotó nagyítása törött képet
