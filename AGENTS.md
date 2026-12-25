@@ -15,7 +15,7 @@ skimmed. The reasoning behind each rule lives in [`MISTAKES.md`](MISTAKES.md).
 - Two test layers, both must pass before a commit:
 
 ```bash
-python3 tests/audit.py            # 93 checks, no dependencies, in the pre-commit hook
+python3 tests/audit.py            # 94 checks, no dependencies, in the pre-commit hook
 python3 tests/render-check.py     # 72 checks in a real browser (needs playwright)
 ```
 

@@ -348,6 +348,19 @@ for _m in re.finditer(r'<div class="mi-group">(.*?)</div>\s*</div>', html, re.S)
 check("a menücsoport neve a látható szövegben is szerepel, nem csak a kép alt-jában",
       not _nevtelen, f"{len(_nevtelen)} db: {_nevtelen}")
 
+# A navigáció a saját oldalát hazudta. 2026-12-25-ig a menü első három eleme
+# „Történetünk → Thai SELECT → Napi menü” sorrendben állt, az oldalon viszont
+# fordítva jönnek. Aki a harmadikra kattintott, fölfelé ugrott — a navigáció
+# térképnek látszott, és nem az volt. Mindhárom példányban (fő menü, mobil menü,
+# lábléc) ugyanaz a sorrend élt, tehát egy helyen rontva háromszor hazudott.
+_nav_veg = html.find("</nav>")
+_nav = [m.group(1) for m in re.finditer(r'<a[^>]*href="#([a-z-]+)"', html[:_nav_veg])]
+_szek = [m.group(1) for m in re.finditer(r'<section[^>]*\bid="([a-z-]+)"', html)]
+_nav_sz = [x for x in _nav if x in _szek]
+_szek_n = [x for x in _szek if x in _nav]
+check("a navigáció sorrendje követi az oldalét",
+      _nav_sz == _szek_n, f"nav: {_nav_sz} ≠ oldal: {_szek_n}")
+
 # Az Akismet az űrlap teljes tartalmát látja — adatfeldolgozóként nevesíteni kell.
 for _name, _path in (("magyar", os.path.join(SITE, "adatvedelem", "index.html")),
                      ("angol", os.path.join(SITE, "en", "privacy", "index.html"))):

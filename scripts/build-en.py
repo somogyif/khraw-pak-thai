@@ -143,8 +143,8 @@ def generate():
     page = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
                   lambda m: m.group(1) + html.escape(EN_OG_DESC, quote=True) + m.group(2), page, count=1)
     page = page.replace('<meta property="og:locale" content="hu_HU">',
-                        '<meta property="og:locale" content="en_US">', 1)
-    page = page.replace('<meta property="og:locale:alternate" content="en_US">',
+                        '<meta property="og:locale" content="en_GB">', 1)
+    page = page.replace('<meta property="og:locale:alternate" content="en_GB">',
                         '<meta property="og:locale:alternate" content="hu_HU">', 1)
     page = page.replace(f'<meta property="og:url" content="{BASE}/">',
                         f'<meta property="og:url" content="{BASE}/en/">', 1)
