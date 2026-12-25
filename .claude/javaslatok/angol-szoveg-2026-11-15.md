@@ -23,6 +23,12 @@
 > ki élesbe (a magyar oldal 3 590 / 5 510 / 3 750 Ft-ot mutatott, az angol
 > 3 290 / 5 310 / 3 550-et). Lásd `MISTAKES.md`.
 >
+> **Ferenc válaszai 2026-12-25-én (az 5. szakaszban jelölve):** van kilátás a Hősök
+> terére, tehát az „overlooking” marad · a napi menü kínálata állandó, ezért az angol
+> neve `Lunch menu` / `Set lunch menu` lett · a Panang földimogyoró-tartalma nem
+> ismert, de az allergén-tájékoztatás az étlapon és az oldalon is ott van, tehát a
+> leírás nem változik. **Marad 16 ténykérdés.**
+>
 > **Új, az átnézés óta nyílt kérdés:** a GYIK hangneme most nyelvenként eltér — az
 > angol vendéghangú lett („Where exactly are you?”), a magyar keresőszavas maradt
 > („Hol található a Khraw Pak Thai?”). Ez az 5. szakasz utolsó kérdése, és most már
@@ -165,17 +171,25 @@ Ezek **ténykérdések**, nem szövegezés. Amíg nincs rájuk válasz, nem nyú
 - A **Pad Kra Prao** szent (holy) vagy thai bazsalikommal készül? Két külön növény.
 - A **Pad See Ew** „thai brokkolija" kai-lan vagy sima brokkoli? *(„Thai broccoli" néven angolul nem létezik.)*
 - A **Massaman** burgonyája tényleg sült, vagy a curryben fő?
-- A **Panang**ban van földimogyoró? *(Allergénkérdés, ezért nem nyúltunk hozzá.)*
+- ~~A **Panang**ban van földimogyoró?~~ **MEGVÁLASZOLVA 2026-12-25:** Ferenc nem tudja.
+  Az étlap és az oldal is tájékoztat („Az allergénekről kérdezd szakácsainkat!” — mérve:
+  a napi menü **és** az étlap szekcióban is ott áll), a szóbeli tájékoztatás pedig a
+  19/2017 (V. 8.) FM rendelet szerint megfelelő. A leírás nem változik.
 - A **csokoládé szuflé** valódi szuflé, vagy folyós közepű lávasüti? *(Ha az utóbbi, a **név** a hibás.)*
 - A **vadpörkölt** milyen vad? *(Angolul a `venison` vagy `wild boar` sokkal többet ad el, mint a `game`.)*
 - A **halételek** milyen halból? *(A `sea fish` angolul szokatlan.)*
 - A **Panang curry ára** — byte-azonos a Pad Thaijal és a Pad See Ew-val, ~1 200 Ft-tal drágább a másik három currynél. Szándékos vagy másolás?
-- A **napi menü** kínálata állandó vagy naponta változik? *(Ettől függ: `Set lunch` vagy `Today's lunch`.)*
+- ~~A **napi menü** kínálata állandó vagy naponta változik?~~ **MEGVÁLASZOLVA 2026-12-25:**
+  állandó — az oldal öt előételt/levest és négy főételt sorol konkrétan, és a frissen
+  nyomtatott tábla ugyanezeket. **Alkalmazva:** `Daily menu` → `Lunch menu` (3 helyen),
+  `Daily offer · lunch` → `Weekday lunch · two courses`, `Daily lunch menu` → `Set lunch menu`.
 
 **Tények, ahol az angol többet állít a magyarnál**
 - Az **Angus burgeren cheddar** van? *(Magyarul „olvadt sajt", angolul „melted cheddar".)*
 - Az **„in the heart of Budapest"** szándékos? *(A magyarban nincs, és a Hősök terét angolul nem szokás a város szívének nevezni.)*
-- Az **„overlooking Heroes' Square"** igaz? *(Kilátást állít, 4 helyen. Ha nincs kilátás, a vendég tíz másodperc alatt észreveszi.)*
+- ~~Az **„overlooking Heroes' Square”** igaz?~~ **MEGVÁLASZOLVA 2026-12-25:** igen, van
+  kilátás a Hősök terére. Az állítás marad. *(Ami nyitott: öt helyen mondjuk el, hat
+  különböző megfogalmazásban — az ismétlés csökkentése a 2. szakasz kérdése, nem ezé.)*
 - A **„The way our grandmothers made it"** — kinek a nagymamája? *(A történet szerint a konyha thai. Ha van mögötte magyar nagymama vagy magyar szakács, azt kimondva ez lehetne az oldal legjobb mondata.)*
 
 **Működés**
