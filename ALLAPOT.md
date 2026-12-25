@@ -6,8 +6,8 @@
 
 A 79 commit **2026-12-25-én kiment** (force-push, Ferenc írásos jóváhagyásával), az éles
 oldal 111 nap után újra működik, a **CI visszakapcsolva és mind a 162 ellenőrzés zöld
-az éles oldalon** — egyetlen nyitott tétel maradt: a régi e-mail-cím SHA-val még
-lekérhető a GitHubról.
+az éles oldalon**. A régi e-mail-cím SHA-val még lekérhető a GitHubról; a törlési kérést
+**Ferenc 2026-12-25-én elküldte** a `privacy@github.com` címre. **Válaszra várunk.**
 
 ## Amit a push megoldott (mérve 2026-12-25-én)
 
@@ -59,12 +59,22 @@ Mérve 2026-12-25-én:
 A force-push tehát **nem** szüntette meg a kitettséget: a GitHub megtartja az elérhetetlenné
 vált commitokat. Ez pontosan a globális 10. szabály esete.
 
-**Korrekció:** korábban azt írtam, hogy a megoldás a GitHub Support kérése a garbage
-collectionre. Utánanéztem a két vonatkozó GitHub-politikának, és ez **téves volt**: a
-Support kimondottan nem távolít el nem érzékeny adatot, és **garbage collectiont egyik
-oldal sem ígér**. A járható út a GDPR 17. cikk szerinti törlési kérés a
-https://github.com/contact/privacy űrlapon. A kész, beküldhető szöveg:
-`GITHUB-ADATTORLESI-KERES.md` (szándékosan követetlen, a régi címet nem tartalmazza).
+**Két korrekció, mindkettő utánanézésből, nem feltételezésből:**
+
+1. Először azt írtam, hogy a megoldás GitHub Support-kérés a garbage collectionre. **Téves:**
+   a Support kimondottan nem távolít el nem érzékeny adatot, és garbage collectiont egyik
+   vonatkozó GitHub-politika sem ígér.
+2. Utána azt írtam, hogy a https://github.com/contact/privacy **űrlapot** kell kitölteni.
+   Megnyitva kiderült: **nem űrlap**, csak súgóoldal, amely az `Other` opciónál a
+   `privacy@github.com` címre irányít.
+
+**Ami ténylegesen történt:** Ferenc 2026-12-25-én e-mailben elküldte a GDPR 17. cikk
+szerinti törlési kérést a `privacy@github.com` címre. A levél szövege:
+`GITHUB-ADATTORLESI-KERES.md` (követetlen, a régi címet nem tartalmazza).
+
+**Határidő:** érdemi válasz jellemzően 30 napon belül, azaz **2027-01-24-ig**. Ha addig
+nem jön, érdemes megsürgetni; elutasítás esetén az indokolás kötelező, és a NAIH-nál
+panasz tehető. **Addig a backupot ne töröld.**
 
 **Fontos arány:** a cím Ferenc saját egyetemi címe, nem titok és nem harmadik fél adata,
 és csak a pontos SHA ismeretében kérhető le. Nem igényel pánikot, de lezárni csak a
@@ -88,6 +98,9 @@ Support-kérés le nem zárult.
 
 ## A következő lépés
 
-Ferencé: elküldeni a `GITHUB-ADATTORLESI-KERES.md` szövegét a
-https://github.com/contact/privacy űrlapon, a régi címet ott beírva. Ezen kívül a
-projektben nincs nyitott technikai tétel.
+**Nincs nyitott technikai tétel a projektben.** Egyetlen dolog fut: a GitHub válasza a
+törlési kérésre, 2027-01-24-ig. Ha megjön, írd ide, mi lett az eredménye — ezzel zárható
+le a kitettség-leltár.
+
+A negyedéves sweep esedékes (utolsó: 2026-09-05), de akkor fusson, amikor nem verseng
+más projekt ugyanazért a keretért.
