@@ -5,8 +5,9 @@
 ## Egy mondatban
 
 A 79 commit **2026-12-25-én kiment** (force-push, Ferenc írásos jóváhagyásával), az éles
-oldal 111 nap után újra működik — de **a CI ki van kapcsolva**, és a régi e-mail-cím
-**SHA-val még elérhető** a GitHubon.
+oldal 111 nap után újra működik, a **CI visszakapcsolva és mind a 162 ellenőrzés zöld
+az éles oldalon** — egyetlen nyitott tétel maradt: a régi e-mail-cím SHA-val még
+lekérhető a GitHubról.
 
 ## Amit a push megoldott (mérve 2026-12-25-én)
 
@@ -18,22 +19,28 @@ oldal 111 nap után újra működik — de **a CI ki van kapcsolva**, és a rég
   A helyi `main` és az `origin/main` megegyezik.
 - A `workflow` token-scope **megvolt** a pushkor, tehát az a korábbi akadály nem állt fenn.
 
-## A két nyitott tétel, fontossági sorrendben
+## Ami ma megoldódott, és ami nem
 
-### 1. A CI ki van kapcsolva — a pushra SEMMI nem futott le
+### ~~1. A CI~~ — MEGOLDVA 2026-12-25-én
 
-A GitHub `disabled_inactivity` állapotba tette az `Audit` workflow-t, ezért a
-2026-12-25-ös pushra **nulla** ellenőrzés futott (a `head_sha` lekérdezés 0 futást adott).
-A `reviews.yml` szintén kikapcsolva (`disabled_manually`).
+A GitHub `disabled_inactivity` állapotba tette az `Audit` workflow-t, ezért a pushra
+nulla ellenőrzés futott. Visszakapcsolva (`actions/workflows/audit.yml/enable`), és
+`workflow_dispatch`-csel le is futtatva — a futás **mindhárom jobja zöld**
+(id `51752030973`):
 
-Ez közvetlenül sérti a CLAUDE.md 6. szabályát (mindkét tesztréteg fusson minden pushnál)
-és a globális 9. szabályt (a hiba legyen hangos, ne néma). A **72 renderelési ellenőrzés
-nem futott le** erre a változásra: sem a CI-ban, sem lokálisan.
+| Job | Eredmény |
+|---|---|
+| Statikus audit | **90/90** |
+| Renderelési ellenőrzés (repó) | **72/72** |
+| Élő oldal ellenőrzése | `live-check.sh` + **72/72 a production ellen** |
 
-- Visszakapcsolás: `gh api --method PUT repos/somogyif/khraw-pak-thai/actions/workflows/audit.yml/enable`
-- Lokális futtatás akadálya: a `.venv` **megvan**, de a Chromium **hiányzik** belőle.
-  Pótlás (letöltés, Ferenc engedélyével): `.venv/bin/playwright install chromium`
-- Az `audit.py` lokálisan **90/90 zöld** (mérve 2026-12-25).
+Az éles futásban zöld `a nagyított kép be is tölt, nem 404` **mindkét nyelven** — ez az
+az ellenőrzés, amely a 111 napos hibát megfogta volna.
+
+A `reviews.yml` szándékosan marad `disabled_manually` állapotban (CLAUDE.md 7. szabály).
+
+**Lokális render-check:** a `.venv` megvan, de a Chromium hiányzik belőle. Pótlás
+Ferenc engedélyével: `.venv/bin/playwright install chromium`. A CI enélkül is lefedi.
 
 ### 2. Kitettség-leltár a régi e-mail-címhez — részben kész, a fő tétel nyitott
 
@@ -50,8 +57,14 @@ Mérve 2026-12-25-én:
 | Wayback Machine | nincs mentés |
 
 A force-push tehát **nem** szüntette meg a kitettséget: a GitHub megtartja az elérhetetlenné
-vált commitokat. Ez pontosan a globális 10. szabály esete. Megszüntetésük hivatalos útja a
-GitHub Support kérése a garbage collectionre, vagy a repó újraépítése.
+vált commitokat. Ez pontosan a globális 10. szabály esete.
+
+**Korrekció:** korábban azt írtam, hogy a megoldás a GitHub Support kérése a garbage
+collectionre. Utánanéztem a két vonatkozó GitHub-politikának, és ez **téves volt**: a
+Support kimondottan nem távolít el nem érzékeny adatot, és **garbage collectiont egyik
+oldal sem ígér**. A járható út a GDPR 17. cikk szerinti törlési kérés a
+https://github.com/contact/privacy űrlapon. A kész, beküldhető szöveg:
+`GITHUB-ADATTORLESI-KERES.md` (szándékosan követetlen, a régi címet nem tartalmazza).
 
 **Fontos arány:** a cím Ferenc saját egyetemi címe, nem titok és nem harmadik fél adata,
 és csak a pontos SHA ismeretében kérhető le. Nem igényel pánikot, de lezárni csak a
@@ -75,5 +88,6 @@ Support-kérés le nem zárult.
 
 ## A következő lépés
 
-Ferenc döntése: (a) visszakapcsoljam-e a CI-t, (b) kérjük-e a GitHub Supportot a régi
-commitok törlésére.
+Ferencé: elküldeni a `GITHUB-ADATTORLESI-KERES.md` szövegét a
+https://github.com/contact/privacy űrlapon, a régi címet ott beírva. Ezen kívül a
+projektben nincs nyitott technikai tétel.
