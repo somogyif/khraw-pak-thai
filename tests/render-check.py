@@ -328,7 +328,13 @@ def check_english_attributes(page, base):
         r"\b(logó|leves|saláta|sült|rizs|hús|szelet|menü|falatok|galuska|burgonya|"
         r"tekercs|marhahús|zöldségek|halsaláta|burgerek|sajt|szuflé|"
         r"váltás|bezárás|nyelvváltás|mobil|élménybeszámoló|az 5-ből)\b", re.I)
-    hu = [v for v in vals if HU_WORDS.search(v)]
+    # Szándékosan magyarul maradt nevek: ahol a magyar név MAGA az érték, és közvetlenül
+    # utána ott az angol magyarázat zárójelben — ahogy a Sztrapacska óta szokás, és ahogy
+    # 2026-12-25 óta a Galuska, a Rántott sajt és a Marhapörkölt is. A magyar szót csak
+    # akkor fogadjuk el, ha ilyen magyarázat követi: egy magára hagyott „Galuska” alt
+    # továbbra is elbukik, mert az lefordítatlan szöveg, nem megtartott név.
+    MAGYARAZOTT = re.compile(r"(Sztrapacska|Galuska|Rántott sajt|Marhapörkölt)\s*\(", re.I)
+    hu = [v for v in vals if HU_WORDS.search(MAGYARAZOTT.sub("(", v))]
     check(f"mind a {len(vals)} alt/aria-label angol", not hu, "; ".join(hu[:3]))
 
     # A nagyító felirata az alt-ból jön — annak is angolnak kell lennie.
