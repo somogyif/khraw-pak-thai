@@ -306,6 +306,26 @@ for _m in re.finditer(r'<div class="mi">(?:(?!<div class="mi).)*?</div>\s*(?=<di
         _ures.append(f"mi: {_nev.group(1) if _nev else '?'}")
 check("minden menüelemnek van ára", not _ures, f"{len(_ures)} db: {_ures[:3]}")
 
+# Elavult ár a fordításban. 2026-12-25-én az 55 ár frissítésekor az elemek SZÖVEGÉT
+# írtam át, a data-en attribútumban álló angol árakat nem. Három főoldali kártyán a
+# magyar oldal 3 590 / 5 510 / 3 750 Ft-ot mutatott, az angol ugyanott 3,290 / 5,310 /
+# 3,550-et — és így ment ki élesbe. A vendég nyelvétől függött, mennyit mondtunk neki
+# egy ételért; ez az Fttv. szerinti megtévesztő tájékoztatás határa. Egyik meglévő
+# ellenőrzés sem nézte: a formátumot mérték (nem törő szóköz), az ÉRTÉKET nem.
+_NEM_AR = {"2023", "2026", "1068", "1024", "2024", "2025"}
+def _arak(_t):
+    _t = re.sub(r"<[^>]+>", "", _t)
+    _t = _t.replace("&nbsp;", " ").replace("\xa0", " ")
+    return [re.sub(r"[  ,.]", "", _x) for _x in re.findall(r"\d[\d  ,.]*\d|\d", _t)
+            if len(re.sub(r"[  ,.]", "", _x)) >= 3 and re.sub(r"[  ,.]", "", _x) not in _NEM_AR]
+_elter = []
+for _m in re.finditer(r'<(\w+)[^>]*\bdata-en="([^"]*)"[^>]*>(.*?)</\1>', html, re.S):
+    _hu, _en = _arak(_m.group(3)), _arak(_m.group(2))
+    if _hu != _en:
+        _elter.append(f"HU {_hu} ≠ EN {_en}")
+check("a fordításban ugyanaz az ár áll, mint a magyar szövegben",
+      not _elter, f"{len(_elter)} db: {_elter[:3]}")
+
 # Az Akismet az űrlap teljes tartalmát látja — adatfeldolgozóként nevesíteni kell.
 for _name, _path in (("magyar", os.path.join(SITE, "adatvedelem", "index.html")),
                      ("angol", os.path.join(SITE, "en", "privacy", "index.html"))):
